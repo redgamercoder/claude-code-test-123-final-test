@@ -1,0 +1,25 @@
+# Core dependencies
+picamera2>=0.3.19
+numpy>=1.24.0
+opencv-python-headless>=4.8.0
+ultralytics>=8.0.0
+
+# NCNN inference (install from system or pip)
+# ncnn is typically installed via apt on Pi: python3-ncnn
+# If using pip: ncnn; but apt version is preferred on Pi
+
+# Web dashboard
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Config
+pyyaml>=6.0
+
+# Utilities
+psutil>=5.9.0
+
+# Dev / test
+pytest>=7.4.0
+pytest-timeout>=2.1.0
+black>=23.0.0
+ruff>=0.1.0

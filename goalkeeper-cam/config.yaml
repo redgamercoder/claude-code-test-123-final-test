@@ -1,0 +1,25 @@
+camera:
+  resolution: [1920, 1080]
+  fps: 30
+  rotation: 0
+
+detection:
+  model_path: "models/yolov8n_ncnn_model"
+  input_size: 320
+  confidence_threshold: 0.4
+  target_class: "sports ball"
+  detect_every_n_frames: 3
+
+recording:
+  preroll_seconds: 3
+  postroll_seconds: 5
+  output_dir: "/home/pi/clips"
+  min_clip_duration: 2.0
+
+storage:
+  min_free_gb: 2.0
+  auto_cleanup_oldest: true
+
+logging:
+  level: "INFO"
+  log_dir: "/home/pi/logs"

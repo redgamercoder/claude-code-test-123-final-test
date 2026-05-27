@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Settings — Goalkeeper Cam{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Settings</h1>
+  <span class="save-status" id="save-status"></span>
+</div>
+
+<form id="settings-form" class="settings-form">
+  <section class="settings-section">
+    <h2 class="settings-heading">Camera</h2>
+    <div class="field">
+      <label class="field-label" for="fps">Frame Rate (fps)</label>
+      <input class="field-input" type="number" id="fps" name="fps"
+             value="{{ cfg.camera.fps }}" min="1" max="90" />
+    </div>
+  </section>
+
+  <section class="settings-section">
+    <h2 class="settings-heading">Detection</h2>
+    <div class="field">
+      <label class="field-label" for="confidence_threshold">Confidence Threshold (0–1)</label>
+      <input class="field-input" type="number" id="confidence_threshold" name="confidence_threshold"
+             value="{{ cfg.detection.confidence_threshold }}" min="0.01" max="1" step="0.01" />
+    </div>
+    <div class="field">
+      <label class="field-label" for="detect_every_n_frames">Detect Every N Frames</label>
+      <input class="field-input" type="number" id="detect_every_n_frames" name="detect_every_n_frames"
+             value="{{ cfg.detection.detect_every_n_frames }}" min="1" max="30" />
+    </div>
+  </section>
+
+  <section class="settings-section">
+    <h2 class="settings-heading">Recording</h2>
+    <div class="field">
+      <label class="field-label" for="preroll_seconds">Pre-roll (seconds)</label>
+      <input class="field-input" type="number" id="preroll_seconds" name="preroll_seconds"
+             value="{{ cfg.recording.preroll_seconds }}" min="0" max="10" step="0.5" />
+    </div>
+    <div class="field">
+      <label class="field-label" for="postroll_seconds">Post-roll (seconds)</label>
+      <input class="field-input" type="number" id="postroll_seconds" name="postroll_seconds"
+             value="{{ cfg.recording.postroll_seconds }}" min="1" max="30" step="0.5" />
+    </div>
+    <div class="field">
+      <label class="field-label" for="min_clip_duration">Min Clip Duration (seconds)</label>
+      <input class="field-input" type="number" id="min_clip_duration" name="min_clip_duration"
+             value="{{ cfg.recording.min_clip_duration }}" min="0" max="10" step="0.5" />
+    </div>
+  </section>
+
+  <section class="settings-section">
+    <h2 class="settings-heading">Storage</h2>
+    <div class="field">
+      <label class="field-label" for="min_free_gb">Minimum Free Space (GB)</label>
+      <input class="field-input" type="number" id="min_free_gb" name="min_free_gb"
+             value="{{ cfg.storage.min_free_gb }}" min="0.5" max="50" step="0.5" />
+    </div>
+    <div class="field field--checkbox">
+      <input class="field-checkbox" type="checkbox" id="auto_cleanup_oldest" name="auto_cleanup_oldest"
+             {% if cfg.storage.auto_cleanup_oldest %}checked{% endif %} />
+      <label class="field-label" for="auto_cleanup_oldest">Auto-delete oldest clips when low on space</label>
+    </div>
+  </section>
+
+  <div class="settings-actions">
+    <button type="submit" class="btn btn--primary">Save Settings</button>
+  </div>
+</form>
+{% endblock %}

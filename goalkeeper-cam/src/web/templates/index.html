@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Goalkeeper Cam{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Dashboard</h1>
+  <span class="badge badge--{{ 'recording' if status.state == 'RECORDING' else 'idle' if status.state == 'IDLE' else 'finalizing' }}"
+        id="state-badge">{{ status.state }}</span>
+</div>
+
+<div class="grid grid--4">
+  <div class="card" id="card-state">
+    <div class="card-label">State</div>
+    <div class="card-value" id="live-state">{{ status.state }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Free Disk</div>
+    <div class="card-value" id="live-disk">{{ status.free_disk_gb }} GB</div>
+  </div>
+  <div class="card">
+    <div class="card-label">CPU Temp</div>
+    <div class="card-value" id="live-temp">
+      {% if status.cpu_temp_c is not none %}{{ status.cpu_temp_c }}°C{% else %}—{% endif %}
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-label">Clips Today</div>
+    <div class="card-value" id="live-clips">{{ status.clips_today }}</div>
+  </div>
+</div>
+
+<div class="grid grid--2" style="margin-top: 1rem;">
+  <div class="card">
+    <div class="card-label">Uptime</div>
+    <div class="card-value" id="live-uptime">{{ (status.uptime_seconds // 3600) }}h {{ ((status.uptime_seconds % 3600) // 60) }}m</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Pre-roll Buffer</div>
+    <div class="card-value" id="live-preroll">{{ status.preroll_frames }} frames</div>
+  </div>
+</div>
+{% endblock %}

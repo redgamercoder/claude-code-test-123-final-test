@@ -1,0 +1,26 @@
+[Unit]
+Description=Goalkeeper Camera Auto-Recorder
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/goalkeeper-cam
+ExecStart=/home/pi/goalkeeper-cam/venv/bin/python -m src.main
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=goalkeeper-cam
+
+# Give the camera time to initialize after boot
+ExecStartPre=/bin/sleep 5
+
+# Environment
+Environment=PYTHONUNBUFFERED=1
+Environment=LIBCAMERA_LOG_LEVELS=ERROR
+
+[Install]
+WantedBy=multi-user.target

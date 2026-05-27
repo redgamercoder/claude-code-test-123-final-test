@@ -1,0 +1,1 @@
+"""Goalkeeper Camera Auto-Recorder."""

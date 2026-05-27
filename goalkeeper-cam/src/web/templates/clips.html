@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Clips — Goalkeeper Cam{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Clips</h1>
+</div>
+
+{% if not dates %}
+  <div class="empty-state">No clips recorded yet.</div>
+{% endif %}
+
+{% for group in dates %}
+<section class="clip-group">
+  <h2 class="clip-date">{{ group.date }}</h2>
+  <div class="clip-grid">
+    {% for clip in group.clips %}
+    <div class="clip-card" id="clip-{{ clip.filename | replace('.', '-') }}">
+      <div class="clip-video-wrap">
+        <video
+          class="clip-thumb"
+          src="{{ url_for('play_clip', date=clip.date, filename=clip.filename) }}"
+          preload="metadata"
+          controls
+          playsinline
+        ></video>
+      </div>
+      <div class="clip-info">
+        <div class="clip-name">{{ clip.filename }}</div>
+        <div class="clip-meta">
+          {% if clip.duration != '?' %}{{ clip.duration }}s · {% endif %}{{ clip.size_mb }} MB
+        </div>
+        <div class="clip-actions">
+          <a class="btn btn--secondary"
+             href="{{ url_for('download_clip', date=clip.date, filename=clip.filename) }}"
+             download>Download</a>
+          <button class="btn btn--danger"
+                  onclick="deleteClip('{{ clip.date }}', '{{ clip.filename }}')">Delete</button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<!-- Confirm dialog -->
+<div class="modal-overlay" id="confirm-modal" style="display:none;">
+  <div class="modal">
+    <p class="modal-text">Delete this clip? This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn--danger" id="confirm-yes">Delete</button>
+      <button class="btn btn--secondary" id="confirm-no">Cancel</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
