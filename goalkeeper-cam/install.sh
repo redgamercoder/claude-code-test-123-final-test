@@ -21,9 +21,7 @@ sudo apt-get update -y
 sudo apt-get install -y \
     python3-pip \
     python3-venv \
-    python3-picamera2 \
     python3-ncnn \
-    libcamera-apps \
     ffmpeg \
     libopencv-dev \
     python3-opencv \
@@ -80,13 +78,14 @@ sudo systemctl daemon-reload
 sudo systemctl enable "${SERVICE_NAME}.service"
 
 # ---------------------------------------------------------------------------
-# 7. Verify camera is accessible
+# 7. Verify USB camera is accessible
 # ---------------------------------------------------------------------------
-echo "[7/7] Verifying camera..."
-if libcamera-hello --timeout 1000 --nopreview 2>/dev/null; then
-    echo "Camera OK"
+echo "[7/7] Verifying USB camera..."
+if v4l2-ctl --list-devices 2>/dev/null | grep -q "video"; then
+    echo "USB camera detected:"
+    v4l2-ctl --list-devices 2>/dev/null
 else
-    echo "WARNING: Camera not detected. Check connection and enable via raspi-config."
+    echo "WARNING: No USB camera detected. Plug in the Logitech camera and check 'v4l2-ctl --list-devices'."
 fi
 
 echo ""

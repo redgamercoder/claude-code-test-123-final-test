@@ -2,6 +2,7 @@ camera:
   resolution: [1920, 1080]
   fps: 30
   rotation: 0
+  device: "0"  # 0 = first USB camera, or use /dev/video0
 
 detection:
   model_path: "models/yolov8n_ncnn_model"

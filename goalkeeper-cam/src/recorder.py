@@ -254,10 +254,8 @@ class RecorderThread(threading.Thread):
         if self._proc is None or self._proc.stdin is None:
             return
         try:
-            # Convert YUV420 → BGR for FFmpeg's rawvideo input
-            import cv2
-            bgr = cv2.cvtColor(frame, cv2.COLOR_YUV420p2BGR)
-            self._proc.stdin.write(bgr.tobytes())
+            # frame is already BGR from cv2.VideoCapture
+            self._proc.stdin.write(frame.tobytes())
             self._frames_written += 1
         except (BrokenPipeError, OSError):
             logger.warning("FFmpeg pipe broken — frame dropped")

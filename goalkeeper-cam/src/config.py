@@ -23,6 +23,7 @@ class CameraConfig:
     resolution: List[int] = field(default_factory=lambda: [1920, 1080])
     fps: int = 30
     rotation: int = 0
+    device: str = "0"  # integer index or /dev/videoN path
 
 
 @dataclass

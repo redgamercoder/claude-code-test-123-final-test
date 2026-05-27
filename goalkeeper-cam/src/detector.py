@@ -154,8 +154,8 @@ class DetectorThread(threading.Thread):
         input_size = self._config.input_size
 
         # Convert YUV420 → BGR for letterboxing
-        bgr = _yuv420_to_bgr(frame)
-        letterboxed, scale, (pad_w, pad_h) = _letterbox(bgr, input_size)
+        # frame is already BGR from the USB camera (cv2.VideoCapture)
+        letterboxed, scale, (pad_w, pad_h) = _letterbox(frame, input_size)
 
         # Build NCNN mat from letterboxed image (HWC BGR → CHW float normalised)
         h, w = letterboxed.shape[:2]
@@ -174,13 +174,6 @@ class DetectorThread(threading.Thread):
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
-
-
-def _yuv420_to_bgr(yuv: np.ndarray) -> np.ndarray:
-    """Convert a YUV420 planar frame (as returned by Picamera2) to BGR."""
-    import cv2
-
-    return cv2.cvtColor(yuv, cv2.COLOR_YUV420p2BGR)
 
 
 def _letterbox(
